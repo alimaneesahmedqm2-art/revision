@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Exam Study Guide – History & Geography</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+  :root {
+    --hist: #1a1f3c;
+    --hist-light: #2d3564;
+    --hist-accent: #c9a84c;
+    --geo: #0e3d2f;
+    --geo-light: #1a6148;
+    --geo-accent: #5fad8e;
+    --bg: #faf8f3;
+    --card: #ffffff;
+    --text: #1c1c1c;
+    --muted: #6b6b6b;
+    --tag-hist: rgba(26,31,60,0.1);
+    --tag-geo: rgba(14,61,47,0.1);
+    --warn: #c0392b;
+    --warn-bg: #fdf2f2;
+    --tip-bg: #f0f8f4;
+    --tip: #0e3d2f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--hist) 0%, #2d3564 50%, var(--geo) 100%);
+    color: white;
+    padding: 60px 40px 50px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge-hist { background: var(--hist-accent); color: #1a1f3c; }
+  .badge-geo  { background: var(--geo-accent);  color: #0a2a20; }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid #e8e5de;
+    padding: 24px 0;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+  .nav-section {
+    padding: 8px 20px 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .nav-link {
+    display: block;
+    padding: 7px 20px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-link:hover { background: #f5f3ee; border-left-color: #bbb; }
+  .nav-link.hist { border-left-color: transparent; }
+  .nav-link.hist:hover { border-left-color: var(--hist-accent); color: var(--hist); }
+  .nav-link.geo:hover  { border-left-color: var(--geo-accent);  color: var(--geo); }
+  .nav-sub {
+    padding-left: 30px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    flex: 1;
+    padding: 40px 44px;
+    min-width: 0;
+  }
+
+  /* ── UNIT HEADER ── */
+  .unit {
+    margin-bottom: 64px;
+    scroll-margin-top: 24px;
+  }
+  .unit-header {
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .unit-header.hist { background: var(--hist); color: white; }
+  .unit-header.geo  { background: var(--geo);  color: white; }
+  .unit-header::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.08;
+    background: white;
+  }
+  .unit-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+  .unit-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .unit-header p {
+    margin-top: 8px;
+    opacity: 0.8;
+    font-size: 0.92rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 44px;
+    scroll-margin-top: 24px;
+  }
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid;
+  }
+  .hist-section h3 { border-color: var(--hist-accent); color: var(--hist); }
+  .geo-section  h3 { border-color: var(--geo-accent);  color: var(--geo); }
+
+  .section h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    color: var(--hist);
+  }
+  .geo-section h4 { color: var(--geo); }
+
+  p { margin-bottom: 12px; }
+  ul, ol { margin: 10px 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  li li { margin-bottom: 3px; }
+  strong { font-weight: 600; }
+
+  /* ── CARDS ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #e8e5de;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .hist .card-title { color: var(--hist); }
+  .geo  .card-title { color: var(--geo);  }
+  .card p, .card li { font-size: 0.87rem; color: #333; }
+  .card ul { margin-left: 18px; }
+
+  /* ── TIMELINE ── */
+  .timeline { border-left: 3px solid var(--hist-accent); padding-left: 24px; margin: 20px 0; }
+  .geo-section .timeline { border-left-color: var(--geo-accent); }
+  .tl-item { margin-bottom: 20px; position: relative; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -31px; top: 5px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--hist-accent);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--hist-accent);
+  }
+  .geo-section .tl-item::before { background: var(--geo-accent); box-shadow: 0 0 0 2px var(--geo-accent); }
+  .tl-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .tl-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .tl-text { font-size: 0.88rem; color: #444; }
+
+  /* ── KEY TERM ── */
+  .keyterm {
+    display: inline-block;
+    background: var(--tag-hist);
+    border: 1px solid rgba(26,31,60,0.2);
+    color: var(--hist);
+    border-radius: 4px;
+    padding: 0 7px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 1px;
+  }
+  .geo-section .keyterm { background: var(--tag-geo); border-color: rgba(14,61,47,0.2); color: var(--geo); }
+
+  /* ── CALLOUT BOXES ── */
+  .note {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 0.9rem;
+  }
+  .note-exam { background: #fffbeb; border-left: 4px solid #e8a000; }
+  .note-key  { background: var(--tip-bg); border-left: 4px solid var(--geo-accent); }
+  .note-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .note-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.7;
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.87rem; }
+  th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.3px; }
+  .hist-table th { background: var(--hist); color: white; }
+  .geo-table  th { background: var(--geo);  color: white; }
+  td { padding: 9px 14px; border-bottom: 1px solid #eee; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* ── QUOTE ── */
+  blockquote {
+    border-left: 4px solid var(--hist-accent);
+    padding: 12px 20px;
+    margin: 18px 0;
+    background: #fdfcf8;
+    font-style: italic;
+    color: #444;
+    border-radius: 0 6px 6px 0;
+  }
+  .geo-section blockquote { border-color: var(--geo-accent); }
+
+  /* ── DIVIDER ── */
+  .topic-divider {
+    border: none;
+    border-top: 1px dashed #d8d4cc;
+    margin: 36px 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .sidebar { display: none; }
+    .content { padding: 24px 20px; }
+  }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-top:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Complete Exam Study Guide</h1>
+  <p>Every topic explained thoroughly — History & Geography, Term 2 & Term 3</p>
+  <div class="hero-badges">
+    <span class="badge badge-hist">📜 History — Units 6, 7, 8, 10</span>
+    <span class="badge badge-geo">🌍 Geography — Enquiries 6 & 7</span>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="nav-section">History — Term 2</div>
+  <a class="nav-link hist" href="#usa-native">Unit 6 · USA & Native Americans</a>
+  <a class="nav-link hist nav-sub" href="#plains-life">Life on the Plains</a>
+  <a class="nav-link hist nav-sub" href="#westward">Westward Expansion</a>
+  <a class="nav-link hist nav-sub" href="#wars">Indian Wars</a>
+  <a class="nav-link hist nav-sub" href="#wounded">Wounded Knee</a>
+  <a class="nav-link hist" href="#napoleon">Unit 7 · Rise of Napoleon</a>
+  <a class="nav-link hist nav-sub" href="#nap-background">Background</a>
+  <a class="nav-link hist nav-sub" href="#nap-rise">Rise to Power</a>
+  <a class="nav-link hist nav-sub" href="#nap-reforms">Reforms & Empire</a>
+  <a class="nav-link hist nav-sub" href="#nap-fall">Fall of Napoleon</a>
+
+  <div class="nav-section">History — Term 3</div>
+  <a class="nav-link hist" href="#enlightenment">Unit 8 · Enlightenment</a>
+  <a class="nav-link hist" href="#rev1888">The Revolution of 1888</a>
+  <a class="nav-link hist" href="#ottoman">Ottoman Decline</a>
+  <a class="nav-link hist" href="#qing">The Qing Conquest</a>
+  <a class="nav-link hist" href="#french-africa">Unit 10 · French North Africa</a>
+
+  <div class="nav-section">Geography — Term 2</div>
+  <a class="nav-link geo" href="#australia">Enquiry 6 · Australia Population</a>
+  <a class="nav-link geo nav-sub" href="#aus-physical">Physical Reasons</a>
+  <a class="nav-link geo nav-sub" href="#aus-hist">Historical Reasons</a>
+
+  <div class="nav-section">Geography — Term 3</div>
+  <a class="nav-link geo" href="#allerford">Enquiry 6 · Allerford & Lynmouth</a>
+  <a class="nav-link geo nav-sub" href="#climate-flood">Climate & Flooding</a>
+  <a class="nav-link geo nav-sub" href="#lynmouth-link">Links to Lynmouth</a>
+  <a class="nav-link geo nav-sub" href="#prevention">Flood Prevention</a>
+  <a class="nav-link geo nav-sub" href="#nigel">Nigel's Story</a>
+  <a class="nav-link geo" href="#eu-pop">Enquiry 7 · EU Population</a>
+  <a class="nav-link geo nav-sub" href="#eu-causes">Why Declining?</a>
+  <a class="nav-link geo nav-sub" href="#eu-solutions">What Should EU Do?</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+<!-- ============================= -->
+<!-- UNIT 6: USA AND NATIVE AMERICANS -->
+<!-- ============================= -->
+<div class="unit" id="usa-native">
+  <div class="unit-header hist">
+    <div class="unit-label">History · Term 2 · Unit 6</div>
+    <h2>The USA and Native Americans</h2>
+    <p>How did westward expansion destroy the way of life of the Plains Indians?</p>
+  </div>
+
+  <div class="section hist-section" id="plains-life">
+    <h3>Who Were the Native Americans?</h3>
+    <p>Native Americans had lived in North America for thousands of years before European settlers arrived. By the 19th century, different tribes lived across the continent with distinct cultures and languages. The <strong>Plains Indians</strong> — including the Sioux, Cheyenne, Comanche, and Apache — lived on the Great Plains, a vast grassland stretching from the Mississippi River to the Rocky Mountains.</p>
+
+    <h4>Life on the Great Plains</h4>
+    <p>Plains Indians were <strong>nomadic</strong> — they constantly moved, following the massive buffalo herds. Every part of their life revolved around the buffalo:</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">The Buffalo</div>
+        <ul>
+          <li><strong>Meat</strong> → food</li>
+          <li><strong>Hides</strong> → clothing, tepee covers</li>
+          <li><strong>Bones</strong> → tools, weapons</li>
+          <li><strong>Sinew</strong> → bowstrings, thread</li>
+          <li><strong>Dung</strong> → fuel for fires</li>
+          <li><strong>Stomach</strong> → water containers</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Homes & Transport</div>
+        <ul>
+          <li><strong>Tepees</strong> — portable cone-shaped tents of buffalo hide, perfectly suited to nomadic life</li>
+          <li><strong>Horses</strong> — introduced by Spanish settlers; transformed hunting and warfare</li>
+          <li>Could pack up and move their entire village in hours</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Beliefs & Culture</div>
+        <ul>
+          <li>Deeply spiritual people — believed in spirits and the <strong>Great Spirit</strong> (Wakan Tanka for the Sioux)</li>
+          <li>The <strong>Sun Dance</strong> was a key religious ceremony</li>
+          <li>Believed land could NOT be owned — it belonged to everyone</li>
+          <li><strong>Vision quests</strong> — young men fasting alone to seek spiritual guidance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section hist-section" id="westward">
+    <h3>Westward Expansion & Manifest Destiny</h3>
+    <p><span class="keyterm">Manifest Destiny</span> was the belief held by many Americans that it was their God-given right to expand across the entire continent — "from sea to shining sea." This belief drove the destruction of Native American life.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1803</div>
+        <div class="tl-title">Louisiana Purchase</div>
+        <div class="tl-text">USA buys vast territory from France, doubling in size and opening the Great Plains.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1848</div>
+        <div class="tl-title">California Gold Rush</div>
+        <div class="tl-text">Discovery of gold brings hundreds of thousands of settlers westward, crashing through Native American territories.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1869</div>
+        <div class="tl-title">Transcontinental Railroad Completed</div>
+        <div class="tl-text">Linked East and West coasts — brought hunters, settlers, and soldiers onto the Plains. Hunters shot buffalo from train windows for sport. Buffalo population collapsed from ~30 million to near extinction by 1890.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1868</div>
+        <div class="tl-title">Fort Laramie Treaty</div>
+        <div class="tl-text">Sioux Chief Red Cloud won concessions — the Black Hills (Paha Sapa) were guaranteed to the Sioux "forever." This promise was soon broken when gold was found there.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1876</div>
+        <div class="tl-title">Battle of Little Bighorn ("Custer's Last Stand")</div>
+        <div class="tl-text">US broke the Fort Laramie Treaty. Colonel Custer led 265 soldiers against Sioux and Cheyenne warriors under Sitting Bull and Crazy Horse. Custer and ALL his men were killed. A major Native victory, but it triggered a massive military response.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1887</div>
+        <div class="tl-title">The Dawes Act</div>
+        <div class="tl-text">Broke up Native reservations, giving individual families 160 acres. The rest was sold to white settlers. Native Americans lost millions of acres of land.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1889–90</div>
+        <div class="tl-title">Ghost Dance Movement</div>
+        <div class="tl-text">A spiritual movement spread across the Plains — the Ghost Dance promised the buffalo would return and settlers would vanish. The US government saw it as threatening and moved to suppress it, leading to the final tragedy.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section hist-section" id="wars">
+    <h3>The Indian Wars & Reservation System</h3>
+    <h4>The Reservation System</h4>
+    <p>The US government forced Native Americans onto <strong>reservations</strong> — small areas of poor, often barren land. Key problems:</p>
+    <ul>
+      <li>Land was infertile and unsuitable for farming</li>
+      <li>Nomadic peoples were forced to become farmers — destroying their culture</li>
+      <li>Rations promised by the government were regularly withheld or insufficient</li>
+      <li>Traditional ceremonies and practices were banned</li>
+      <li>Children were sent to <strong>boarding schools</strong> to be forcibly assimilated into American culture</li>
+    </ul>
+
+    <h4>Key Battles</h4>
+    <table class="hist-table">
+      <tr><th>Event</th><th>Date</th><th>What Happened</th></tr>
+      <tr><td>Sand Creek Massacre</td><td>1864</td><td>US soldiers killed ~150 Cheyenne and Arapaho — mostly women, children, and elderly while they slept</td></tr>
+      <tr><td>Fetterman Fight</td><td>1866</td><td>Sioux warriors lured and killed 80 US soldiers in Wyoming</td></tr>
+      <tr><td>Battle of Little Bighorn</td><td>1876</td><td>Custer and all 265 of his men killed by Sioux and Cheyenne</td></tr>
+    </table>
+  </div>
+
+  <div class="section hist-section" id="wounded">
+    <h3>Wounded Knee — The End of Native Resistance (1890)</h3>
+    <p>US soldiers arrived at Wounded Knee Creek, South Dakota, to disarm a group of Sioux. A shot was fired — no one knows by whom — and soldiers opened fire. Around <strong>250–300 Sioux were killed</strong>, mostly women and children. This is considered the last major incident of the Indian Wars and marked the complete defeat of Native American resistance.</p>
+
+    <div class="note note-exam">
+      <div class="note-label">📝 Exam Summary</div>
+      <strong>The big picture:</strong> By 1890, Native Americans had lost ~90% of their land. The buffalo was nearly extinct. Traditional ways of life were destroyed. The reservation system trapped people in poverty. This is a story of systematic <strong>dispossession</strong> — the taking of land, culture, and lives.
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- UNIT 7: NAPOLEON -->
+<!-- ============================= -->
+<div class="unit" id="napoleon">
+  <div class="unit-header hist">
+    <div class="unit-label">History · Term 2 · Unit 7</div>
+    <h2>The Rise of Napoleon</h2>
+    <p>From artillery officer to Emperor of France — the most dramatic rise in modern history</p>
+  </div>
+
+  <div class="section hist-section" id="nap-background">
+    <h3>Background: Why Was France Unstable?</h3>
+    <p>France had just gone through the <strong>Revolution (1789–1799)</strong>:</p>
+    <ul>
+      <li>King Louis XVI was overthrown and guillotined (1793)</li>
+      <li>The <strong>Reign of Terror</strong> under Robespierre saw 40,000 people executed</li>
+      <li>The <strong>Directory</strong> (1795–99) — 5 men ruling France — was weak, corrupt, and unpopular</li>
+      <li>France was at war with Austria, Prussia, Britain, and others</li>
+      <li>The country was desperate for a strong, competent leader</li>
+    </ul>
+
+    <h4>Who Was Napoleon?</h4>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Early Life</div>
+        <ul>
+          <li>Born <strong>August 15, 1769</strong> in Ajaccio, Corsica (just made French)</li>
+          <li>Corsican name: Napoleone di Buonaparte</li>
+          <li>Minor Italian noble family</li>
+          <li>Enrolled in French military school aged <strong>9</strong></li>
+          <li>Was actually average height (~5'6" / 1.68m) — the "short Napoleon" was British propaganda</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">His Character</div>
+        <ul>
+          <li>Extraordinarily ambitious</li>
+          <li>Photographic memory — could recall maps, troop positions perfectly</li>
+          <li>Brilliant tactical mind</li>
+          <li>Inspired fanatical loyalty in his soldiers</li>
+          <li>Slept only 4–5 hours a night</li>
+          <li>Could dictate four different letters to four secretaries simultaneously</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section hist-section" id="nap-rise">
+    <h3>Napoleon's Rise to Power</h3>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1793 — Siege of Toulon</div>
+        <div class="tl-title">His First Big Break</div>
+        <div class="tl-text">A young artillery commander, Napoleon positioned cannons brilliantly to recapture the port of Toulon from the British. He was promoted to <strong>Brigadier General at age 24</strong>. His reputation was made.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1795 — 13 Vendémiaire</div>
+        <div class="tl-title">"A Whiff of Grapeshot"</div>
+        <div class="tl-text">Napoleon used cannons loaded with grapeshot (metal fragments) to brutally disperse a royalist mob threatening the government in Paris. He was called a "saviour" by the Directory and rapidly promoted.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1796–97 — Italian Campaign</div>
+        <div class="tl-title">Military Genius Revealed</div>
+        <div class="tl-text">Given command of the ragged, hungry <strong>Army of Italy</strong>, Napoleon transformed it and won battle after battle against Austrian and Piedmontese forces. His tactics: speed, surprise, concentrating force at weak enemy points. He forced Austria to sign the <strong>Treaty of Campo Formio</strong> — giving France northern Italy. He became enormously famous.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1798–99 — Egyptian Campaign</div>
+        <div class="tl-title">Success and Failure</div>
+        <div class="tl-text">Napoleon proposed invading Egypt to threaten British trade routes to India. He won the <strong>Battle of the Pyramids</strong>, but his fleet was destroyed by Admiral Nelson at the <strong>Battle of the Nile</strong>. Trapped in Egypt, he heard the Directory was collapsing and sneaked home, abandoning his army. His expedition also found the <strong>Rosetta Stone</strong>, unlocking ancient Egyptian hieroglyphics.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1799 — The Coup of 18 Brumaire (9 November)</div>
+        <div class="tl-title">Napoleon Seizes Power</div>
+        <div class="tl-text">Napoleon returned to a France in crisis. He conspired with his brother Lucien and politician Sieyès. They dissolved the legislature (Napoleon had to draw his sword when council members fought back). The old government was abolished and Napoleon became <strong>First Consul</strong> — effectively ruler of France. A rigged public vote approved his new constitution.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section hist-section" id="nap-reforms">
+    <h3>Napoleon as Ruler — Reforms & Empire</h3>
+
+    <h4>Reforms as First Consul (1799–1804)</h4>
+    <p>Napoleon was not just a military genius — he fundamentally reorganised France:</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">The Napoleonic Code (1804)</div>
+        <ul>
+          <li>A comprehensive legal system — equality before the law</li>
+          <li>Protected property rights</li>
+          <li>Abolished feudalism and privilege by birth</li>
+          <li>Religious toleration guaranteed</li>
+          <li><strong>Still influences the legal systems of France, Belgium, Louisiana, Quebec, and many others today</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Other Key Reforms</div>
+        <ul>
+          <li><strong>Bank of France</strong> (1800) — stabilised the economy and currency</li>
+          <li><strong>Concordat with the Pope</strong> (1801) — made peace with the Catholic Church, restoring social stability</li>
+          <li><strong>Education</strong> — created lycées (state secondary schools)</li>
+          <li><strong>Prefects</strong> — loyal officials in each region, centralising power</li>
+          <li><strong>Legion of Honour</strong> — merit-based system of rewards regardless of birth</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Napoleon Becomes Emperor (1804)</h4>
+    <p>Napoleon held a plebiscite (public vote) — 99.7% voted yes (the vote was manipulated). At his coronation at <strong>Notre Dame Cathedral on 2 December 1804</strong>, in front of Pope Pius VII, Napoleon took the crown from the Pope's hands and placed it on his own head — a deliberate statement that he owed his power to no one but himself.</p>
+
+    <h4>Military Genius — How Napoleon Fought</h4>
+    <ul>
+      <li>Used the <strong>Corps System</strong> — army divided into self-sufficient corps that moved separately and combined rapidly for battle</li>
+      <li>Believed in the <strong>decisive battle</strong> — destroy the enemy's will to fight in one blow</li>
+      <li>Speed was his weapon — enemies never knew where he would strike</li>
+      <li>He always ate last, slept near his men, knew thousands by name — inspiring extraordinary loyalty</li>
+    </ul>
+
+    <h4>Key Battles</h4>
+    <table class="hist-table">
+      <tr><th>Battle</th><th>Year</th><th>Significance</th></tr>
+      <tr><td>Austerlitz</td><td>1805</td><td>Napoleon's greatest victory — defeated Austria and Russia despite being outnumbered. He lured them into attacking a weak French position, then crushed their flank. Destroyed the Holy Roman Empire.</td></tr>
+      <tr><td>Jena</td><td>1806</td><td>Crushed Prussia in weeks — a military power humiliated</td></tr>
+      <tr><td>Friedland</td><td>1807</td><td>Forced Russia to make peace — Treaty of Tilsit; Napoleon at the height of his power</td></tr>
+      <tr><td>Borodino</td><td>1812</td><td>Bloody, indecisive — Napoleon captured Moscow but Russia wouldn't surrender</td></tr>
+      <tr><td>Leipzig</td><td>1813</td><td>"Battle of Nations" — France vs coalition — Napoleon's forces crushed</td></tr>
+      <tr><td>Waterloo</td><td>1815</td><td>Napoleon's final defeat by Wellington (Britain) and Blücher (Prussia)</td></tr>
+    </table>
+  </div>
+
+  <div class="section hist-section" id="nap-fall">
+    <h3>The Fall of Napoleon</h3>
+
+    <h4>The Peninsular War (1808–1814) — "The Spanish Ulcer"</h4>
+    <p>Napoleon invaded Spain and placed his brother Joseph on the throne. The Spanish people rose up in guerrilla warfare. Britain sent troops under <strong>Wellington</strong>. This became a constant drain — 300,000 French soldiers were tied down fighting an unwinnable war.</p>
+
+    <h4>The Invasion of Russia (1812) — The Fatal Mistake</h4>
+    <p>Russia broke Napoleon's <strong>Continental System</strong> (his economic blockade of Britain) by trading with Britain. Napoleon invaded with over <strong>600,000 men</strong>. Russia retreated, using <strong>scorched earth tactics</strong> — burning crops, towns, food supplies so the French found nothing. Napoleon captured Moscow, but it was set on fire. No Russian surrender came. The Russian winter set in. The retreat was catastrophic — <strong>only ~100,000 men made it back</strong>.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1813 — Battle of Leipzig</div>
+        <div class="tl-title">"The Battle of Nations"</div>
+        <div class="tl-text">Russia, Prussia, Austria, and Sweden combined against France. Napoleon was vastly outnumbered and decisively defeated.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">April 1814 — First Abdication</div>
+        <div class="tl-title">Exile to Elba</div>
+        <div class="tl-text">Allied armies invaded France. Napoleon abdicated and was exiled to the tiny island of Elba off the Italian coast.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">February–June 1815 — The Hundred Days</div>
+        <div class="tl-title">Last Gamble</div>
+        <div class="tl-text">Napoleon escaped from Elba, landed in France, and marched to Paris. The army sent to arrest him joined him instead. He ruled for 100 days. He was finally defeated at <strong>Waterloo</strong> (18 June 1815) by Wellington and Blücher's Prussian army.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1815–1821 — St. Helena</div>
+        <div class="tl-title">Final Exile & Death</div>
+        <div class="tl-text">Napoleon was exiled to <strong>St. Helena</strong> — an extremely remote island in the South Atlantic — where he died on May 5, 1821, aged 51. Possible causes: stomach cancer, or even arsenic poisoning.</div>
+      </div>
+    </div>
+
+    <div class="note note-exam">
+      <div class="note-label">📝 Napoleon's Legacy — Exam Key Points</div>
+      <ul>
+        <li>Spread revolutionary ideals (liberty, equality, nationalism) across Europe</li>
+        <li>The Napoleonic Code influences legal systems worldwide today</li>
+        <li>Sparked nationalist movements that reshaped 19th-century Europe</li>
+        <li>His military tactics are still studied in military academies</li>
+        <li>The <strong>Congress of Vienna (1815)</strong> tried to restore the old royal order — but nationalism couldn't be put back in the box</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- UNIT 8: ENLIGHTENMENT -->
+<!-- ============================= -->
+<div class="unit" id="enlightenment">
+  <div class="unit-header hist">
+    <div class="unit-label">History · Term 3 · Unit 8</div>
+    <h2>The Enlightenment</h2>
+    <p>The Age of Reason — when thinkers dared to challenge kings, churches, and tradition</p>
+  </div>
+
+  <div class="section hist-section">
+    <h3>What Was the Enlightenment?</h3>
+    <p>The Enlightenment (also called the <span class="keyterm">Age of Reason</span>) was an intellectual revolution that swept Europe roughly between <strong>1685–1815</strong>. Thinkers — called <em>philosophes</em> — used reason, observation, and science to question everything: the power of kings, the authority of the Church, and traditional society.</p>
+
+    <blockquote>"Dare to know! Have the courage to use your own reason!" — Immanuel Kant, defining the Enlightenment in one sentence</blockquote>
+
+    <h4>The Big Ideas</h4>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Reason</div>
+        <p>Truth should be found through rational thought and evidence — NOT through tradition, superstition, or religious authority.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Natural Rights</div>
+        <p>All humans are born with rights — to <strong>life, liberty, and property</strong> (Locke). Governments exist to protect these rights, not to serve kings.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Social Contract</div>
+        <p>Governments only have power because people agree to be governed. If a government fails its people, those people have the <strong>right to overthrow it</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Separation of Powers</div>
+        <p>Montesquieu argued government should be split into three branches (legislative, executive, judicial) so no single person or group has total control.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Religious Tolerance</div>
+        <p>People should be free to hold their own beliefs. The Church should NOT control the state or persecute those who disagree.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Progress</div>
+        <p>Through education and reform, human life CAN and SHOULD be improved. The past is not a model to be copied — it can be improved upon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section hist-section">
+    <h3>Key Enlightenment Thinkers</h3>
+
+    <h4>John Locke (1632–1704) — England</h4>
+    <p>Often called the "Father of Liberalism." In his <em>Second Treatise of Government</em>, Locke argued that all people have <strong>natural rights to life, liberty, and property</strong>. Governments must have the <strong>consent of the governed</strong>. If a government becomes tyrannical, people have the right to revolt. His ideas directly inspired the American Declaration of Independence (1776) — Jefferson almost copied Locke's words.</p>
+
+    <h4>Voltaire (1694–1778) — France</h4>
+    <p>Real name: François-Marie Arouet. France's most famous Enlightenment writer. He ruthlessly criticised the Catholic Church (he called it "the infamous thing") and championed freedom of speech, religious tolerance, and the separation of church and state. His famous novel <em>Candide</em> mocked blind optimism and the suffering caused by religious institutions. He was imprisoned and exiled multiple times for his writings.</p>
+
+    <h4>Jean-Jacques Rousseau (1712–1778) — Geneva/France</h4>
+    <blockquote>"Man is born free, and everywhere he is in chains." — Rousseau, The Social Contract</blockquote>
+    <p>Rousseau was more radical than Locke. He believed in the concept of the <strong>general will</strong> — government should express what the people as a whole truly want. He believed humans are naturally good and it is society that corrupts them. His ideas had a powerful influence on the <strong>French Revolution</strong> (especially the radical phase).</p>
+
+    <h4>Montesquieu (1689–1755) — France</h4>
+    <p>In <em>The Spirit of the Laws</em>, Montesquieu argued for <strong>separation of powers</strong> into three branches of government. He admired the British political system. His ideas directly shaped the <strong>US Constitution</strong> — the three branches (President, Congress, Supreme Court) come from Montesquieu.</p>
+
+    <h4>Adam Smith (1723–1790) — Scotland</h4>
+    <p>The "Father of modern economics." His book <em>The Wealth of Nations</em> (1776) argued that <strong>free markets</strong>, guided by the "invisible hand" of supply and demand, create more prosperity than government control. He also criticised slavery as economically inefficient. His ideas underpin modern capitalism.</p>
+
+    <h4>Denis Diderot (1713–1784) — France</h4>
+    <p>Diderot edited the massive <em>Encyclopédie</em> — a project to compile all human knowledge in one place. It was a direct attack on superstition and ignorance. The French government and Church tried to suppress it repeatedly. It spread Enlightenment ideas widely across Europe.</p>
+
+    <h4>Immanuel Kant (1724–1804) — Germany</h4>
+    <p>One of the greatest philosophers in history. He wrote about ethics, knowledge, and what Enlightenment truly means — his answer: using your own reason instead of blindly following authority. His <em>Critique of Pure Reason</em> reshaped Western philosophy.</p>
+
+    <h4>Impact of the Enlightenment</h4>
+    <ul>
+      <li><strong>American Revolution (1776)</strong> — Declaration of Independence used Locke's natural rights</li>
+      <li><strong>French Revolution (1789)</strong> — Declaration of the Rights of Man drew directly on Enlightenment ideas</li>
+      <li><strong>Abolition of slavery</strong> — Enlightenment ideas about natural rights made slavery intellectually indefensible</li>
+      <li><strong>Democratic reforms</strong> across Europe throughout the 19th century</li>
+      <li><strong>Secularisation</strong> — government separated from church control</li>
+      <li>Advances in science and medicine (Enlightenment valued the Scientific Method)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- REVOLUTION OF 1888 -->
+<!-- ============================= -->
+<div class="unit" id="rev1888">
+  <div class="unit-header hist">
+    <div class="unit-label">History · Term 3</div>
+    <h2>The Revolution of 1888</h2>
+    <p>Brazil's abolition of slavery and the birth of a republic — the end of Latin America's last empire</p>
+  </div>
+
+  <div class="section hist-section">
+    <div class="note note-warn">
+      <div class="note-label">⚠️ Check Your Notes</div>
+      The most likely interpretation of "Revolution of 1888" in a 19th-century world history curriculum is the Brazilian abolition of slavery (1888) and the republican revolution (1889). However, it could also refer to the Chinese Reform Movement of 1898 (check your textbook). Both are covered below.
+    </div>
+
+    <h3>The Brazilian Abolition & Republic (1888–1889)</h3>
+    <p>Brazil was the <strong>last country in the Americas to abolish slavery</strong> and had the largest enslaved population in the Western Hemisphere — over 1.5 million enslaved people, mostly brought from West Africa to work on sugar and coffee plantations.</p>
+
+    <h4>Why Did Brazil Abolish Slavery?</h4>
+    <ul>
+      <li>Growing international pressure — Britain had abolished slavery in 1833; the US after the Civil War (1865)</li>
+      <li>Internal abolitionist movement grew through the 1870s–80s</li>
+      <li>Escaped slaves established quilombos (free communities)</li>
+      <li>By 1888, many enslaved people simply stopped working — the system was collapsing</li>
+      <li>Military officers were increasingly refusing to capture escaped slaves</li>
+    </ul>
+
+    <h4>The Golden Law — May 13, 1888</h4>
+    <p>Princess Isabel, acting as regent while her father Emperor Pedro II was in Europe, signed the <span class="keyterm">Lei Áurea</span> (Golden Law) on May 13, 1888 — a single-sentence law abolishing slavery with immediate effect, with no compensation to slaveholders.</p>
+    <blockquote>"From this date, slavery is declared extinct in Brazil and all provisions to the contrary are revoked." — Lei Áurea, 1888</blockquote>
+
+    <h4>Why Did the Empire Fall? (1889)</h4>
+    <p>Abolishing slavery without compensating slaveholders alienated the plantation owners who had been the monarchy's core supporters. A military coup on <strong>November 15, 1889</strong>, led by General Deodoro da Fonseca, overthrew Emperor Pedro II. The <strong>Republic of Brazil</strong> was proclaimed — ending the only monarchy in the Americas.</p>
+
+    <hr class="topic-divider">
+
+    <h3>The Chinese 1898 Hundred Days' Reform (if this is the relevant event)</h3>
+    <p>In 1898, China's <strong>Guangxu Emperor</strong> launched radical modernising reforms, inspired by Japan's successful Meiji Restoration. These lasted only <strong>103 days</strong> before the <strong>Empress Dowager Cixi</strong> staged a coup, placed the Emperor under house arrest, executed reformers, and reversed the changes. This failure strengthened revolutionary sentiment that eventually toppled the Qing Dynasty in 1911.</p>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- OTTOMAN DECLINE -->
+<!-- ============================= -->
+<div class="unit" id="ottoman">
+  <div class="unit-header hist">
+    <div class="unit-label">History · Term 3</div>
+    <h2>Ottoman Decline</h2>
+    <p>The collapse of an empire that once ruled from Vienna to Baghdad — "The Sick Man of Europe"</p>
+  </div>
+
+  <div class="section hist-section">
+    <h3>The Ottoman Empire — Background</h3>
+    <p>The Ottoman Empire was founded in <strong>1299</strong>. At its peak (16th–17th centuries), it controlled Southeast Europe, the Middle East, and North Africa — one of the most powerful empires in history. Its capital was <strong>Constantinople (Istanbul)</strong>. The Sultan was both political ruler and Caliph (leader of Sunni Islam).</p>
+
+    <div class="note note-key">
+      <div class="note-label">🔑 Key Phrase</div>
+      Tsar Nicholas I of Russia called the Ottoman Empire the <strong>"Sick Man of Europe"</strong> in the 1850s — meaning it was dying and European powers were competing to pick up the pieces.
+    </div>
+
+    <h3>Why Did the Ottoman Empire Decline?</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Military Weakness</div>
+        <p>The Ottoman military fell behind European powers technologically. The <strong>Janissaries</strong> (elite soldiers) had once been feared throughout Europe but became conservative, corrupt, and violently opposed any modernisation. Sultan Mahmud II dissolved them in 1826 (the "Auspicious Incident") but rebuilding took decades.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Economic Problems</div>
+        <p>Discovery of sea routes to Asia (by Vasco da Gama, 1498) bypassed Ottoman trade routes — a major blow to their income. European competition hurt Ottoman merchants. By the 19th century, the empire relied on European loans and had huge debts.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Nationalist Movements</div>
+        <p>Enlightenment ideas of nationalism spread to subject peoples. Greeks, Serbs, Bulgarians, Romanians, and Arabs all wanted their own nations. One by one, Ottoman territories broke away throughout the 19th century.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The Eastern Question</div>
+        <p>European powers (Russia, Britain, France, Austria) competed to fill the power vacuum. Russia wanted Mediterranean access; Britain wanted to protect its route to India — this led to constant interference in Ottoman affairs.</p>
+      </div>
+    </div>
+
+    <h4>Key Events of Decline</h4>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1821–1829</div>
+        <div class="tl-title">Greek War of Independence</div>
+        <div class="tl-text">Greece successfully broke free of Ottoman rule — the first major nationalist success. Britain, France, and Russia supported the Greeks. A massive psychological blow to Ottoman prestige.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1839–1876</div>
+        <div class="tl-title">The Tanzimat Reforms</div>
+        <div class="tl-text">Attempts to modernise — equal rights for non-Muslims, new courts, military reforms, education. These were too little too late and alienated conservative Muslims without fully satisfying reformers.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1853–1856</div>
+        <div class="tl-title">The Crimean War</div>
+        <div class="tl-text">Ottomans fought Russia, with British and French help. Won the war but left financially ruined and dependent on European loans — the beginning of a debt spiral.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1877–1878</div>
+        <div class="tl-title">Russo-Turkish War</div>
+        <div class="tl-text">Russia devastated the Ottoman armies. Bulgaria, Serbia, Romania, and Montenegro gained independence or autonomy. The Congress of Berlin (1878) reorganised the Balkans — largely at Ottoman expense.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1908</div>
+        <div class="tl-title">Young Turk Revolution</div>
+        <div class="tl-text">The <strong>Committee of Union and Progress</strong> (Young Turks) — a group of modernising army officers — forced the Sultan to restore the constitution. They tried to save the empire through modernisation and Turkish nationalism.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1914–1918</div>
+        <div class="tl-title">World War I — Final Collapse</div>
+        <div class="tl-text">Ottomans sided with Germany and Austria-Hungary. They suffered massive defeats. The Arab Revolt (supported by Britain's T.E. Lawrence — "Lawrence of Arabia") tore apart the Arab provinces. After WWI, the empire was carved up by European powers.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1923</div>
+        <div class="tl-title">Republic of Turkey Established</div>
+        <div class="tl-text">Mustafa Kemal (Atatürk) led the Turkish War of Independence (1919–22), expelling Greek, French, and Armenian forces. The modern, secular <strong>Republic of Turkey</strong> was established. The Caliphate was abolished in 1924 — ending 600 years of Ottoman rule.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- QING CONQUEST -->
+<!-- ============================= -->
+<div class="unit" id="qing">
+  <div class="unit-header hist">
+    <div class="unit-label">History · Term 3</div>
+    <h2>The Qing (Ching) Conquest</h2>
+    <p>How the Manchu people built China's last dynasty — and how it fell</p>
+  </div>
+
+  <div class="section hist-section">
+    <h3>The Manchu Conquest of China (1644)</h3>
+    <p>The <strong>Qing (Ch'ing) Dynasty</strong> was founded by the <strong>Manchu people</strong> from Manchuria (northeast of China). Before them, the <strong>Ming Dynasty</strong> had ruled China since 1368 but was collapsing from within:</p>
+    <ul>
+      <li>Massive peasant rebellions (led by Li Zicheng, who captured Beijing in 1644)</li>
+      <li>The last Ming Emperor committed suicide as rebels entered the Forbidden City</li>
+      <li>Ming general <strong>Wu Sangui</strong> invited the Manchu armies in to help defeat the rebels</li>
+      <li>The Manchu defeated the rebels — and then refused to leave, establishing the Qing Dynasty</li>
+    </ul>
+
+    <h4>Manchu Rule over Han Chinese</h4>
+    <p>The Manchu were a small minority (2–3%) ruling over hundreds of millions of Han Chinese. They imposed:</p>
+    <ul>
+      <li>The <strong>queue hairstyle</strong> — Han men had to shave the front of their heads and wear a long braid (queue/pigtail) as a sign of submission. Refusal meant death: "lose your hair or lose your head."</li>
+      <li>Reserved the most powerful government positions for Manchu people</li>
+      <li>But also maintained the <strong>Confucian bureaucracy</strong> (civil service exams) — a smart move that gained Chinese cooperation</li>
+      <li>Conquest of all of China wasn't complete until about <strong>1683</strong></li>
+    </ul>
+
+    <h3>The Qing at its Peak</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">The Kangxi Emperor (1661–1722)</div>
+        <p>One of China's greatest rulers. He stabilised China after the conquest, expanded territory, and sponsored arts and learning. He came to power at age 7 and ruled for 61 years.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The Qianlong Emperor (1735–96)</div>
+        <p>Under him, China reached its greatest territorial extent — including Tibet, Xinjiang, and Mongolia. Population grew from ~150 million to over 400 million. But he also famously dismissed British trade requests, saying China had everything it needed.</p>
+      </div>
+    </div>
+
+    <h3>The Decline of the Qing Dynasty</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1839–1842 &amp; 1856–1860</div>
+        <div class="tl-title">The Opium Wars — China Humiliated</div>
+        <div class="tl-text">The British East India Company sold Indian opium to China. By the 1830s, millions of Chinese were addicted. China tried to stop it — confiscating and destroying British opium stocks. Britain responded with military force. The First Opium War ended with the <strong>Treaty of Nanking (1842)</strong> — China gave Britain Hong Kong and opened 5 treaty ports. The Second Opium War (Britain and France) forced open more ports and foreign powers burned the Summer Palace in Beijing. These <strong>"Unequal Treaties"</strong> were a profound national humiliation.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1850–1864</div>
+        <div class="tl-title">The Taiping Rebellion</div>
+        <div class="tl-text">Hong Xiuquan, who believed he was the younger brother of Jesus Christ, led a massive Christian-influenced rebellion. The <strong>Taiping Heavenly Kingdom</strong> controlled southern China for over a decade. Estimated <strong>20–30 million deaths</strong> — possibly the bloodiest civil war in history. The Qing only suppressed it with Western help.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1894–1895</div>
+        <div class="tl-title">Sino-Japanese War</div>
+        <div class="tl-text">Japan, modernised by the Meiji Restoration, defeated China easily. China lost <strong>Korea, Taiwan, and the Liaodong Peninsula</strong>. It proved the Qing reforms had failed and shocked Chinese intellectuals.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1898</div>
+        <div class="tl-title">Hundred Days' Reform</div>
+        <div class="tl-text">The Guangxu Emperor launched sweeping reforms. The Empress Dowager Cixi staged a coup after 103 days, put the Emperor under house arrest, and reversed all reforms. The chance to modernise from the top was lost.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1900</div>
+        <div class="tl-title">The Boxer Rebellion</div>
+        <div class="tl-text">"Righteous and Harmonious Fists" (called Boxers by foreigners) attacked foreign missionaries, businesses, and diplomats. Empress Dowager Cixi declared war on 8 foreign nations. A multi-national allied force crushed the rebellion and occupied Beijing. The Boxer Protocol humiliated China further — massive reparations, foreign troops stationed in China.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1911</div>
+        <div class="tl-title">The Xinhai Revolution — Fall of the Qing</div>
+        <div class="tl-text">Military uprisings across China — inspired by <strong>Sun Yat-sen's</strong> revolutionary movement (Three Principles of the People: nationalism, democracy, people's livelihood). The child Emperor <strong>Puyi</strong> abdicated in February 1912. The <strong>Republic of China</strong> was established. Over 2,000 years of imperial rule ended.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- FRENCH NORTH AFRICA -->
+<!-- ============================= -->
+<div class="unit" id="french-africa">
+  <div class="unit-header hist">
+    <div class="unit-label">History · Term 3 · Unit 10</div>
+    <h2>French North Africa</h2>
+    <p>Colonisation, resistance, and the long struggle for independence in the Maghreb</p>
+  </div>
+
+  <div class="section hist-section">
+    <h3>Background — The Maghreb</h3>
+    <p>The <span class="keyterm">Maghreb</span> refers to North Africa west of Egypt — Morocco, Algeria, Tunisia, and Libya. The region had diverse populations including Berbers (indigenous people) and Arabs, and had been loosely under Ottoman control. France systematically colonised the region across the 19th century.</p>
+
+    <h4>Why Did France Colonise North Africa?</h4>
+    <ul>
+      <li><strong>Strategic:</strong> Control of the Mediterranean sea routes</li>
+      <li><strong>Economic:</strong> Access to fertile agricultural land, minerals (phosphates, iron ore), and raw materials</li>
+      <li><strong>Political:</strong> Domestic reasons — governments boosted their popularity with military victories</li>
+      <li><strong>Imperial prestige:</strong> Competing with Britain for global power</li>
+      <li><strong>The "Civilising Mission" (Mission civilisatrice):</strong> A racist ideology claiming France had a duty to "civilise" African peoples</li>
+    </ul>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1830 — Algeria</div>
+        <div class="tl-title">The Conquest of Algeria</div>
+        <div class="tl-text">France invaded on a pretext — an argument over debts in which the Algerian Dey (governor) struck a French diplomat with a fly-whisk. The real reason was that King Charles X needed a military success to save his unpopular regime. Algiers fell on July 5, 1830. Conquest of the interior took decades and was extremely brutal. <strong>Abd el-Kader</strong> led Algerian resistance (1832–1847) in fierce guerrilla warfare. The French used horrific tactics including <strong>enfumades</strong> — smoking out entire populations in caves, killing hundreds.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1881 — Tunisia</div>
+        <div class="tl-title">French Protectorate of Tunisia</div>
+        <div class="tl-text">France used border incidents as a pretext to declare a protectorate over Tunisia. Unlike Algeria, Tunisia was not formally annexed — a local Bey (ruler) remained as a puppet while France held real power.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1912 — Morocco</div>
+        <div class="tl-title">French and Spanish Morocco</div>
+        <div class="tl-text">After years of diplomatic maneuvering (including two Moroccan Crises with Germany), the <strong>Treaty of Fez</strong> (1912) established the French Protectorate over most of Morocco. Spain controlled a smaller zone in the north.</div>
+      </div>
+    </div>
+
+    <h3>French Colonial System — How It Worked</h3>
+    <p>Algeria was the most intensively colonised territory — effectively treated as part of France itself:</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">The Settlers (Pieds-Noirs)</div>
+        <ul>
+          <li>"Pieds-noirs" (black feet) — European settlers, mostly French, Spanish, and Italian</li>
+          <li>About <strong>1 million settlers</strong> by 1900</li>
+          <li>Took the best agricultural land from Algerians</li>
+          <li>Became a powerful political class demanding Algeria remain French</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Treatment of Algerians</div>
+        <ul>
+          <li><strong>Code de l'Indigénat</strong> — special laws giving Algerians fewer legal rights than settlers</li>
+          <li>Algerians could NOT become French citizens without renouncing Islam</li>
+          <li>Best land and economic opportunities went to settlers</li>
+          <li>French language was imposed; Arabic was marginalised</li>
+          <li>Traditional land ownership systems were destroyed</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Resistance and Independence</h3>
+    <table class="hist-table">
+      <tr><th>Country</th><th>Independence</th><th>Key Events</th></tr>
+      <tr><td><strong>Tunisia</strong></td><td>1956</td><td>Led by Habib Bourguiba and the <strong>Neo-Destour</strong> party; relatively peaceful independence</td></tr>
+      <tr><td><strong>Morocco</strong></td><td>1956</td><td>King Mohammed V led independence movement; France exiled him (1953) but he returned in triumph (1955)</td></tr>
+      <tr><td><strong>Algeria</strong></td><td>1962</td><td><strong>Algerian War of Independence (1954–62)</strong> — the FLN launched guerrilla war; France used mass torture, displacement, and napalm; over 1 million Algerians killed; de Gaulle finally granted independence; 800,000 pieds-noirs fled to France</td></tr>
+    </table>
+
+    <div class="note note-exam">
+      <div class="note-label">📝 Legacy — Exam Points</div>
+      <ul>
+        <li>French colonialism left a complex legacy — Arabic, Berber, and French cultures intertwined</li>
+        <li>Significant North African immigrant communities in France today (especially Algerian)</li>
+        <li>The Algerian War remains deeply controversial in France — torture was officially denied for decades</li>
+        <li>Colonial land and economic systems left lasting inequality</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- GEO: AUSTRALIA POPULATION -->
+<!-- ============================= -->
+<div class="unit" id="australia">
+  <div class="unit-header geo">
+    <div class="unit-label">Geography · Term 2 · Enquiry 6</div>
+    <h2>Australia's Population Distribution</h2>
+    <p>How does historical geography explain WHY Australia's people live where they do?</p>
+  </div>
+
+  <div class="section geo-section">
+    <h3>The Basic Pattern</h3>
+    <p>Australia is the <strong>6th largest country in the world</strong> but has only about <strong>26 million people</strong> (population density: ~3 people per km²). The distribution is extremely uneven:</p>
+    <ul>
+      <li>~90% of Australians live in <strong>cities</strong> — making it one of the most urbanised countries on Earth</li>
+      <li>Almost all major cities are on the <strong>coast</strong> — Sydney, Melbourne, Brisbane, Perth, Adelaide</li>
+      <li>The vast interior — the <strong>Outback</strong> — is almost completely empty</li>
+    </ul>
+
+    <div class="note note-key">
+      <div class="note-label">🔑 Key Question</div>
+      <strong>Why does almost everyone live on the coast?</strong> The answer comes from BOTH physical geography (the environment) and historical geography (how settlement developed over time).
+    </div>
+  </div>
+
+  <div class="section geo-section" id="aus-physical">
+    <h3>Physical Geography Reasons</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Climate</div>
+        <p>The interior (Outback) is desert or semi-arid — extremely hot (up to 50°C), with very little and unreliable rainfall. Coastal areas (especially southeast and southwest) have moderate Mediterranean-style or subtropical climates ideal for farming and living.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Water</div>
+        <p>Most of Australia's rivers and freshwater are on the coast or in the southeast (the <strong>Murray-Darling basin</strong> — Australia's main agricultural heartland). The interior has few permanent rivers; water is extremely scarce.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Land Quality</div>
+        <p>Most of Australia is flat, arid, or rocky — not suitable for farming. The best agricultural land is in the fertile coastal strips, especially east of the <strong>Great Dividing Range</strong> (a mountain range running along the east coast).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section geo-section" id="aus-hist">
+    <h3>Historical Geography Reasons</h3>
+
+    <h4>1. First European Settlement (1788)</h4>
+    <p>Britain established its first colony at <strong>Sydney (Botany Bay)</strong> in 1788 — a <strong>penal colony</strong> to transport convicts. The choice of Sydney set the entire pattern of Australian settlement. It had:</p>
+    <ul>
+      <li>A deep natural harbour for ships</li>
+      <li>Fresh water (the Tank Stream)</li>
+      <li>Fertile coastal land nearby</li>
+    </ul>
+    <p>All subsequent major settlements — Melbourne (1835), Adelaide (1836), Perth (1829), Brisbane (1825) — were also on the coast, because <strong>ships were the only connection to Britain</strong> — the source of people, supplies, and markets.</p>
+
+    <h4>2. Transportation Barriers</h4>
+    <p>Before railways and roads, the ocean and coastal rivers were the only reliable transport routes. The interior was inaccessible. The failed <strong>Burke and Wills expedition (1860–61)</strong> showed how dangerous inland Australia was — both men died on the first attempt to cross the continent. Even today, the Outback is hard to reach.</p>
+
+    <h4>3. The Gold Rush (1851)</h4>
+    <p>Gold was discovered at <strong>Ballarat and Bendigo</strong> in Victoria. Australia's population exploded from ~400,000 to over 1.1 million in the 1850s. Victoria's goldfields brought massive immigration. When the gold ran out, many stayed — boosting <strong>Melbourne</strong> enormously (it briefly became the wealthiest city per capita in the world). Ports like Melbourne and Sydney grew to serve the goldfields.</p>
+
+    <h4>4. Agricultural Development</h4>
+    <p>The wool industry (sheep farming) and later wheat farming developed in coastal and near-coastal areas that had reliable rainfall. Farmers needed access to <strong>ports</strong> to export their goods to Britain. Inland sheep stations existed but the workers needed to send products through coastal cities.</p>
+
+    <h4>5. Immigration Patterns</h4>
+    <p>Almost all immigrants arrived by ship and settled near where they landed — coastal cities. The <span class="keyterm">White Australia Policy (1901–1973)</span> restricted immigration to Europeans, particularly British people, who naturally settled in existing British communities (all on the coast). Post-WWII immigration (from Europe, then later from Asia) also went predominantly to coastal cities.</p>
+
+    <h4>6. The Displacement of Aboriginal Australians</h4>
+    <p>Before European settlement, <strong>Aboriginal Australians</strong> lived across the entire continent — including the Outback, which they had inhabited sustainably for over 50,000 years. European colonisation displaced them from coastal and fertile areas through:</p>
+    <ul>
+      <li>Violence and frontier wars</li>
+      <li>Disease (smallpox, measles) which killed up to 90% of some communities</li>
+      <li>Land seizure and government policies</li>
+    </ul>
+    <p>Many Aboriginal communities today are in remote Outback areas — land they were pushed into or where they retreated to survive.</p>
+
+    <h4>7. The Federal Capital — Canberra</h4>
+    <p>When Australia federated in 1901, there was a rivalry between Sydney and Melbourne (both wanting to be the capital). As a compromise, <strong>Canberra</strong> was purpose-built inland — the only major Australian city not on the coast. But it's still relatively small (~470,000 people). All the major colonial capitals became state capitals, cementing the coastal pattern.</p>
+
+    <div class="note note-exam">
+      <div class="note-label">📝 Exam Summary</div>
+      <strong>To answer the enquiry question:</strong> Historical geography explains Australia's coastal population distribution because (1) British settlement began at coastal ports, (2) ships were the only transport connection to Britain, (3) the Gold Rush boosted coastal cities, (4) agriculture needed port access, and (5) immigrants always landed on the coast. Physical geography reinforced this — the interior is desert with no water and extreme heat.
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- GEO: ALLERFORD & LYNMOUTH -->
+<!-- ============================= -->
+<div class="unit" id="allerford">
+  <div class="unit-header geo">
+    <div class="unit-label">Geography · Term 3 · Enquiry 6</div>
+    <h2>Allerford, Lynmouth & Flooding</h2>
+    <p>Climate change, Exmoor rivers, and lessons from one of Britain's worst natural disasters</p>
+  </div>
+
+  <div class="section geo-section">
+    <h3>Where Are These Places?</h3>
+    <p>Both <strong>Allerford</strong> and <strong>Lynmouth</strong> are small villages on the <strong>northern edge of Exmoor</strong>, in southwest England (Somerset/Devon). Both sit in steep valleys where rivers flow off the moorland and down to the sea — making them beautiful but highly vulnerable to flooding.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Allerford</div>
+        <ul>
+          <li>Tiny village in <strong>Somerset</strong>, Exmoor National Park</li>
+          <li>Sits beside the <strong>Aller Water</strong> (a small stream)</li>
+          <li>Famous for its medieval packhorse bridge</li>
+          <li>Lies in a steep-sided valley draining Exmoor moorland</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Lynmouth</div>
+        <ul>
+          <li>Small village in <strong>North Devon</strong></li>
+          <li>Where the <strong>East and West Lyn rivers</strong> meet and flow into the sea</li>
+          <li>Also in a steep-sided valley draining Exmoor</li>
+          <li>Site of Britain's worst ever flash flood (1952)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section geo-section" id="climate-flood">
+    <h3>Q1: How is climate change increasing the risk of flooding in Allerford?</h3>
+
+    <h4>The Climate Science</h4>
+    <p>A <strong>warmer atmosphere holds more water vapour</strong>. When it finally rains, it rains harder. This is why climate scientists predict more <strong>extreme rainfall events</strong> — not necessarily more total rain, but more intense downpours.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">More Intense Rainfall</div>
+        <p>Climate change means the same weather systems bring <strong>heavier, more concentrated rainfall</strong>. On Exmoor — already one of England's wettest areas — this dramatically increases flood risk in steep valleys like Allerford's.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Saturated Ground</div>
+        <p>After a wet period, the ground becomes <strong>saturated</strong> — it can't absorb any more water (poor <span class="keyterm">infiltration</span>). All subsequent rainfall runs straight off the surface into rivers — a process called <span class="keyterm">surface runoff</span>. This rapidly raises river levels.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Steep Catchment</div>
+        <p>Allerford sits at the foot of steep Exmoor moorland. Water rushes off the slopes very quickly — it has a short <span class="keyterm">lag time</span> (time between rainfall and river peak). <strong>Flash flooding</strong> can occur within hours of heavy rain.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Rising Sea Levels</div>
+        <p>Climate change is raising sea levels. This makes it harder for rivers to drain into the sea. Coastal rivers can experience <strong>tidal locking</strong> — unable to drain quickly during high tides, increasing flood risk upstream.</p>
+      </div>
+    </div>
+
+    <h4>Key Geography Terms for Flooding</h4>
+    <table class="geo-table">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><span class="keyterm">Catchment area</span></td><td>All the land that drains into a particular river</td></tr>
+      <tr><td><span class="keyterm">Lag time</span></td><td>The delay between rainfall and the river reaching its highest level</td></tr>
+      <tr><td><span class="keyterm">Peak discharge</span></td><td>The highest flow the river reaches during a flood</td></tr>
+      <tr><td><span class="keyterm">Infiltration</span></td><td>Water soaking into the ground (saturated soil = poor infiltration)</td></tr>
+      <tr><td><span class="keyterm">Surface runoff</span></td><td>Water flowing directly over land into rivers, rather than soaking in</td></tr>
+      <tr><td><span class="keyterm">Flash flood</span></td><td>A sudden, rapid flood with very little warning — common in steep valleys</td></tr>
+    </table>
+  </div>
+
+  <div class="section geo-section" id="lynmouth-link">
+    <h3>Q2: What links Allerford to the Great Lynmouth Flood?</h3>
+
+    <h4>The Lynmouth Flood Disaster — August 15–16, 1952</h4>
+    <p>This was one of the worst natural disasters in British history:</p>
+    <ul>
+      <li>Approximately <strong>230mm of rain</strong> fell on Exmoor in just 24 hours — a month's worth in one day</li>
+      <li>The East and West Lyn rivers surged with millions of tons of water, carrying enormous boulders and trees</li>
+      <li><strong>Debris dams</strong> formed upstream, then catastrophically burst, sending walls of water down</li>
+      <li>At around 9pm, a wall of water roared through Lynmouth</li>
+      <li><strong>34 people were killed</strong></li>
+      <li>93 houses destroyed or seriously damaged</li>
+      <li>28 of 31 bridges destroyed</li>
+      <li>Cars, furniture, and entire buildings were swept into the sea</li>
+    </ul>
+
+    <h4>The Geographical Links Between Allerford and Lynmouth</h4>
+    <table class="geo-table">
+      <tr><th>Factor</th><th>How Both Are Affected</th></tr>
+      <tr><td>Location on Exmoor</td><td>Both sit on the northern edge of Exmoor — the same high, wet moorland. The same weather systems bring extreme rainfall to both villages.</td></tr>
+      <tr><td>Steep valley setting</td><td>Both are at the bottom of steep-sided valleys. Water rushes off moorland slopes with a very short lag time.</td></tr>
+      <tr><td>Small rivers</td><td>The Aller Water (Allerford) and Lyn rivers (Lynmouth) are small channels that cannot cope with sudden massive volumes of water from flash floods.</td></tr>
+      <tr><td>Impermeable moorland</td><td>Exmoor's peat and moorland rock have low permeability — water cannot soak in and runs off rapidly into streams.</td></tr>
+      <tr><td>Risk of debris dams</td><td>Both rivers flow through valleys with trees and rocks that can be swept into debris "log jams" — which hold back water then burst catastrophically.</td></tr>
+    </table>
+
+    <div class="note note-key">
+      <div class="note-label">🔑 The Key Link</div>
+      If extreme rainfall like the 1952 event happened again today — which climate change makes more likely — Allerford would face the same risk that Lynmouth faced. Both share the same <strong>physical geography</strong> that made the 1952 disaster so devastating.
+    </div>
+  </div>
+
+  <div class="section geo-section" id="prevention">
+    <h3>Q3: What has been done at Lynmouth to prevent another flood disaster?</h3>
+
+    <h4>Hard Engineering (Physical Changes to Rivers)</h4>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">River Channel Widening</div>
+        <p>The West Lyn River was given a completely new, <strong>wider channel</strong> to carry much higher volumes of water without overflowing. The old, narrow gorge channel couldn't cope.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Flood Relief Channel</div>
+        <p>A separate channel was cut to give floodwater an additional escape route — splitting the flow so no single channel bears the full force.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Bridge Redesign</div>
+        <p>In 1952, narrow old bridges acted like dams — debris piled up against them, creating catastrophic log jams. <strong>New bridges</strong> have wider spans and higher arches so water and debris flow through freely.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Debris Clearance</div>
+        <p>River channels are regularly cleared of fallen trees and large rocks to prevent debris dam formation — one of the key causes of the 1952 disaster's severity.</p>
+      </div>
+    </div>
+
+    <h4>Soft Engineering (Working with Nature)</h4>
+    <ul>
+      <li><strong>Woodland planting on hillsides:</strong> Trees intercept rainfall and their roots increase infiltration — water soaks into soil instead of running straight off into rivers</li>
+      <li><strong>Moorland management:</strong> Healthy peat bogs absorb water like a sponge, slowing runoff from Exmoor. Overgrazing had reduced this capacity.</li>
+      <li><strong>Leaky/woody dams</strong> in tributary streams: Small wooden structures hold back water, slowing it down, reducing peak discharge further downstream</li>
+    </ul>
+
+    <h4>Warning Systems</h4>
+    <ul>
+      <li>The <strong>Environment Agency</strong> operates upstream monitoring stations that give warning of rising water levels</li>
+      <li>Flood warning alerts sent to residents' phones</li>
+      <li>Evacuation plans in place for the highest risk areas</li>
+    </ul>
+
+    <h4>Planning Changes</h4>
+    <ul>
+      <li>New buildings are no longer permitted in the highest flood-risk areas</li>
+      <li>Flood risk assessments are required before any new development</li>
+    </ul>
+  </div>
+
+  <div class="section geo-section" id="nigel">
+    <h3>Q4: Why is Nigel pleased that history doesn't seem to be repeating itself?</h3>
+    <p><em>(Nigel appears to be a local resident or Environment Agency officer featured in the curriculum's case study material about Lynmouth)</em></p>
+    <p>Nigel is pleased because:</p>
+    <ul>
+      <li>Despite increasingly heavy rainfall events (consistent with climate change predictions), Lynmouth has <strong>not experienced a catastrophe</strong> on the scale of 1952</li>
+      <li>The flood management measures put in place after the 1952 disaster <strong>appear to be working</strong></li>
+      <li>The wider channels, better bridges, and upstream management have coped with floods that previously would have been devastating</li>
+      <li>Early warning systems have given people time to prepare</li>
+      <li>The village has survived recent heavy rainfall events without a repeat of the 1952 tragedy</li>
+    </ul>
+
+    <div class="note note-warn">
+      <div class="note-label">⚠️ But Don't Be Complacent!</div>
+      Climate change means the risk is <strong>increasing</strong>. The probability of extreme rainfall events like 1952's happening again is going up. Current flood defences were designed based on past flood levels — but future floods may exceed these. Nigel's relief is cautious, not triumphant.
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- GEO: EU POPULATION -->
+<!-- ============================= -->
+<div class="unit" id="eu-pop">
+  <div class="unit-header geo">
+    <div class="unit-label">Geography · Term 3 · Enquiry 7</div>
+    <h2>The EU's Declining Population</h2>
+    <p>What should Europe do when people stop having babies?</p>
+  </div>
+
+  <div class="section geo-section" id="eu-causes">
+    <h3>The Pattern — What's Actually Happening?</h3>
+    <p>The EU has about <strong>450 million people</strong>, but many member states have falling populations or are on course to. The key measurement is the <span class="keyterm">Total Fertility Rate (TFR)</span> — the average number of children per woman.</p>
+    <ul>
+      <li><strong>Replacement rate</strong> = 2.1 children per woman (needed just to maintain population)</li>
+      <li>Most EU countries are well below this</li>
+    </ul>
+
+    <table class="geo-table">
+      <tr><th>Country</th><th>TFR (approx.)</th><th>Trend</th></tr>
+      <tr><td>Italy</td><td>~1.2</td><td>One of the lowest in the world</td></tr>
+      <tr><td>Spain</td><td>~1.2</td><td>Falling rapidly</td></tr>
+      <tr><td>Germany</td><td>~1.4</td><td>Below replacement, partly offset by immigration</td></tr>
+      <tr><td>France</td><td>~1.7</td><td>Highest in EU — but still below replacement</td></tr>
+      <tr><td>Sweden</td><td>~1.7</td><td>Relatively high due to strong family policy</td></tr>
+      <tr><td>Poland/Romania</td><td>~1.3–1.4</td><td>Low birth rate PLUS emigration to Western Europe</td></tr>
+    </table>
+
+    <h3>Why is the Population Declining?</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Lower Birth Rates</div>
+        <ul>
+          <li>Women are having fewer children — and later (average first birth now late 20s/early 30s)</li>
+          <li>More women in higher education and careers</li>
+          <li>High cost of housing and childcare</li>
+          <li>Cultural shift — large families no longer the norm</li>
+          <li>Economic uncertainty makes people delay or skip having children</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Ageing Population</div>
+        <ul>
+          <li>People are living much longer (better healthcare, diet, medicine)</li>
+          <li>The <strong>Baby Boomers</strong> (born 1946–64) are now elderly</li>
+          <li>More retired people, fewer working-age people to support them</li>
+          <li>The <span class="keyterm">dependency ratio</span> is getting worse — fewer workers per retired person</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Internal EU Migration</div>
+        <ul>
+          <li>Free movement within the EU means Eastern Europeans can move west</li>
+          <li>Poland, Romania, Bulgaria have lost millions of young people to Germany, UK, Ireland</li>
+          <li>This concentrates population in some areas while <strong>depopulating</strong> others — especially rural Eastern Europe</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Economic Factors</div>
+        <ul>
+          <li>Youth unemployment (especially in Spain, Italy, Greece after 2008) pushed emigration</li>
+          <li>Austerity cuts reduced public services — including maternity leave and childcare subsidies</li>
+          <li>High housing costs in cities mean couples delay starting families</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Why Does This Matter? The Problems of Decline</h4>
+    <ul>
+      <li><strong>Pension crisis:</strong> Currently ~4 workers support each retired person; by 2050, this may fall to 2. Pension systems become unaffordable.</li>
+      <li><strong>Healthcare strain:</strong> Older population needs more healthcare; fewer taxpayers to pay for it</li>
+      <li><strong>Shrinking economy:</strong> Fewer workers = less output, less innovation, less consumption</li>
+      <li><strong>Rural depopulation:</strong> Schools, hospitals, shops close when villages lose people — creating "demographic deserts"</li>
+      <li><strong>Political consequences:</strong> Older voters dominate elections; policies may shift away from investing in the young</li>
+    </ul>
+  </div>
+
+  <div class="section geo-section" id="eu-solutions">
+    <h3>What Should the EU Do? — The Options</h3>
+
+    <h4>Option 1: Pro-natalist Policies (Encourage More Babies)</h4>
+    <p>Governments pay and incentivise people to have more children:</p>
+    <ul>
+      <li>Generous child benefit payments and tax breaks for families</li>
+      <li>Subsidised (affordable) childcare — so parents, especially mothers, can work AND have children</li>
+      <li>Paid parental leave (both maternity AND paternity)</li>
+      <li>Affordable family housing subsidies</li>
+      <li>Free or subsidised IVF treatment</li>
+    </ul>
+    <p><strong>Case Study — Hungary:</strong> Under Viktor Orbán, Hungary has the EU's most aggressive pro-natalist policies — loans cancelled after 3+ children, free IVF, large family tax exemptions. Birth rates have nudged up slightly but remain below replacement.</p>
+    <p><strong>Case Study — Sweden/France:</strong> Strong family support (long paid leave, universal childcare) has produced some of the EU's higher TFRs (~1.7), though still below replacement.</p>
+    <table class="geo-table">
+      <tr><th>Advantages</th><th>Disadvantages</th></tr>
+      <tr><td>Grows domestic population naturally</td><td>Takes 20+ years for children to enter the workforce</td></tr>
+      <tr><td>Does not change cultural composition</td><td>Extremely expensive</td></tr>
+      <tr><td>Long-term sustainable solution</td><td>Evidence shows limited impact — deep social changes override financial incentives</td></tr>
+    </table>
+
+    <h4>Option 2: Immigration</h4>
+    <p>Allow more people from outside the EU to move in and fill workforce gaps:</p>
+    <ul>
+      <li>Create legal pathways for working-age immigrants from non-EU countries</li>
+      <li>Fast-track skilled workers in areas of shortage (doctors, engineers, care workers)</li>
+      <li>Germany has actively recruited workers from India, the Philippines, and the Balkans</li>
+    </ul>
+    <table class="geo-table">
+      <tr><th>Advantages</th><th>Disadvantages</th></tr>
+      <tr><td>Immediate increase in workforce</td><td>Politically controversial — rise of anti-immigration parties</td></tr>
+      <tr><td>Immigrants tend to be working-age (solves the dependency problem directly)</td><td>Integration challenges (language, culture, housing)</td></tr>
+      <tr><td>Brings skills and diversity</td><td>"Brain drain" from sending countries (e.g. Nigeria losing doctors)</td></tr>
+    </table>
+
+    <h4>Option 3: Raise the Retirement Age</h4>
+    <p>If people live longer, make them work longer:</p>
+    <ul>
+      <li>France controversially raised the retirement age from 62 to 64 in 2023 — triggering massive protests</li>
+      <li>More older workers = more taxpayers, fewer pension claimants</li>
+    </ul>
+    <p><strong>Problem:</strong> Manual workers (builders, nurses) physically cannot work into their late 60s. And older workers may block younger people from entering the job market.</p>
+
+    <h4>Option 4: Automation and Technology</h4>
+    <p>Use robots and AI to do the work that would otherwise require more humans:</p>
+    <ul>
+      <li>Japan (facing the same problem) leads the world in robotics for manufacturing and even care of the elderly</li>
+      <li>AI could maintain economic output with fewer workers</li>
+    </ul>
+    <p><strong>Problem:</strong> Technology cannot easily replace human care workers (nurses, teachers). And it doesn't solve the problem of funding pensions and healthcare.</p>
+
+    <h4>Option 5: Redistribute Population Within the EU</h4>
+    <p>Move people or businesses from overcrowded regions to declining ones:</p>
+    <ul>
+      <li>EU regional development funds to make depopulating areas more attractive</li>
+      <li>Remote working (post-COVID) allows people to live in rural areas while working for city employers</li>
+      <li>Incentives for businesses to relocate to declining regions</li>
+    </ul>
+
+    <h4>Option 6: Accept a Smaller Population</h4>
+    <p>Perhaps population decline isn't automatically bad — restructure the economy:</p>
+    <ul>
+      <li>Japan manages with a declining population by focusing on quality and productivity</li>
+      <li>Lower population could reduce pressure on housing, environment, and resources</li>
+      <li>But requires fundamentally rethinking pension systems (later retirement, lower benefits)</li>
+    </ul>
+
+    <h4>Key Geographical Terms</h4>
+    <table class="geo-table">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td><span class="keyterm">Total Fertility Rate (TFR)</span></td><td>Average number of children born per woman</td></tr>
+      <tr><td><span class="keyterm">Replacement rate</span></td><td>TFR of ~2.1 needed to maintain population without immigration</td></tr>
+      <tr><td><span class="keyterm">Dependency ratio</span></td><td>Ratio of non-working (young + old) to working-age population</td></tr>
+      <tr><td><span class="keyterm">Natural decrease</span></td><td>When death rate exceeds birth rate — population falls without immigration</td></tr>
+      <tr><td><span class="keyterm">Demographic transition model</span></td><td>Model showing how birth and death rates change as countries develop — most EU countries are in Stage 4 or 5 (low birth AND low death rate)</td></tr>
+      <tr><td><span class="keyterm">Pro-natalist policy</span></td><td>Government policies designed to increase the birth rate</td></tr>
+      <tr><td><span class="keyterm">Ageing population</span></td><td>When the proportion of elderly people in a population increases</td></tr>
+    </table>
+
+    <div class="note note-exam">
+      <div class="note-label">📝 Exam Answer Tips</div>
+      <p>For "What should the EU do?" — always argue <strong>BOTH sides</strong>. Say: "Some people argue [option] because [reasons], but others say [counterargument] because [reasons]. Overall, I think [your conclusion] because..." This shows you can evaluate, not just describe.</p>
+      <p>Best exam answer structure: Suggest <strong>two or three options</strong>, evaluate advantages and disadvantages of each, then give a reasoned conclusion about which is most realistic/effective.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#1a1f3c; color:rgba(255,255,255,0.6); text-align:center; padding:30px 20px; font-size:0.83rem; margin-top:40px; border-radius:12px;">
+  <strong style="color:white;">Complete Exam Study Guide</strong> · History (Units 6, 7, 8, 10) & Geography (Enquiries 6 & 7)<br>
+  Cover every section. Make flashcards of key terms. Good luck! 🎓
+</div>
+
+</main>
+</div>
+
+</body>
+</html>
